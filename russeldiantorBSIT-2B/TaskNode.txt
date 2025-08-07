@@ -1,0 +1,11 @@
+public class TaskNode {
+    String taskName;
+    String dueDate;
+    TaskNode next;
+
+    public TaskNode(String taskName, String dueDate) {
+        this.taskName = taskName;
+        this.dueDate = dueDate;
+        this.next = null;
+    }
+}

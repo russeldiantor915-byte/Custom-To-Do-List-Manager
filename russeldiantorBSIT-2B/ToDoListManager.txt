@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+public class ToDoListManager {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        TaskList taskList = new TaskList();
+
+        int choice;
+
+        do {
+            System.out.println("\n=== To-Do List Menu ===");
+            System.out.println("1. Add Task");
+            System.out.println("2. View Tasks");
+            System.out.println("3. Delete Task");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter task name: ");
+                    String name = scanner.nextLine();
+                    System.out.print("Enter due date: ");
+                    String date = scanner.nextLine();
+                    taskList.addTask(name, date);
+                    break;
+                case 2:
+                    taskList.displayTasks();
+                    break;
+                case 3:
+                    System.out.print("Enter task name to delete: ");
+                    String delName = scanner.nextLine();
+                    taskList.deleteTask(delName);
+                    break;
+                case 4:
+                    System.out.println("Exiting To-Do List Manager.");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+
+        } while (choice != 4);
+
+        scanner.close();
+    }
+}

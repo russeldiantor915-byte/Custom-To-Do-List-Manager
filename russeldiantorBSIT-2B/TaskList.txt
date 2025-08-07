@@ -1,0 +1,63 @@
+public class TaskList {
+    private TaskNode head;
+
+    public TaskList() {
+        this.head = null;
+    }
+
+    public void addTask(String taskName, String dueDate) {
+        TaskNode newTask = new TaskNode(taskName, dueDate);
+        if (head == null) {
+            head = newTask;
+        } else {
+            TaskNode current = head;
+            while (current.next != null) {
+                current = current.next;
+            }
+            current.next = newTask;
+        }
+        System.out.println("Task added: " + taskName);
+    }
+
+    public void displayTasks() {
+        if (head == null) {
+            System.out.println("No tasks in the list.");
+            return;
+        }
+
+        TaskNode current = head;
+        System.out.println("\n=== To-Do List ===");
+        while (current != null) {
+            System.out.println("Task: " + current.taskName + " | Due: " + current.dueDate);
+            current = current.next;
+        }
+    }
+
+    public void deleteTask(String taskName) {
+        if (head == null) {
+            System.out.println("List is empty.");
+            return;
+        }
+
+        if (head.taskName.equals(taskName)) {
+            head = head.next;
+            System.out.println("Task deleted: " + taskName);
+            return;
+        }
+
+        TaskNode current = head;
+        TaskNode prev = null;
+
+        while (current != null && !current.taskName.equals(taskName)) {
+            prev = current;
+            current = current.next;
+        }
+
+        if (current == null) {
+            System.out.println("Task not found: " + taskName);
+        } else {
+            prev.next = current.next;
+            System.out.println("Task deleted: " + taskName);
+        }
+    }
+}
